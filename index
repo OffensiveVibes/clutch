@@ -1,0 +1,405 @@
+import React, { useState } from 'react';
+import { MapPin, MessageSquare, User, Home, Plus, Star, ArrowLeft, Check, X, Navigation, Moon, Sun } from 'lucide-react';
+
+const SCREENS = {
+  SPLASH: 'splash',
+  HOME: 'home',
+  REQUEST: 'request',
+  MATCHES: 'matches',
+  MAP: 'map',
+  CHAT: 'chat',
+  PROFILE: 'profile'
+};
+
+export default function ClutchWireframe() {
+  const [currentScreen, setCurrentScreen] = useState(SCREENS.SPLASH);
+  const [selectedMatch, setSelectedMatch] = useState(null);
+  const [selectedChat, setSelectedChat] = useState(null);
+  const [requestItem, setRequestItem] = useState('');
+  const [darkMode, setDarkMode] = useState(false);
+
+  const theme = {
+    dark: {
+      bg: 'bg-gray-950',
+      bgSecondary: 'bg-gray-900',
+      card: 'bg-gray-800',
+      cardHover: 'hover:bg-gray-700',
+      text: 'text-white',
+      textSecondary: 'text-gray-300',
+      textTertiary: 'text-gray-400',
+      border: 'border-gray-700',
+      input: 'bg-gray-800 text-white placeholder-gray-500',
+      divider: 'border-gray-700'
+    },
+    light: {
+      bg: 'bg-gray-50',
+      bgSecondary: 'bg-gray-100',
+      card: 'bg-white',
+      cardHover: 'hover:bg-gray-50',
+      text: 'text-gray-900',
+      textSecondary: 'text-gray-700',
+      textTertiary: 'text-gray-500',
+      border: 'border-gray-200',
+      input: 'bg-gray-100 text-gray-900 placeholder-gray-400',
+      divider: 'border-gray-200'
+    }
+  };
+
+  const t = darkMode ? theme.dark : theme.light;
+
+  const goBack = () => {
+    if (selectedChat) setSelectedChat(null);
+    else if (selectedMatch) setSelectedMatch(null);
+    else if (currentScreen === SCREENS.MATCHES) setCurrentScreen(SCREENS.HOME);
+    else setCurrentScreen(SCREENS.HOME);
+  };
+
+  const ThemeToggle = () => (
+    <button
+      onClick={() => setDarkMode(!darkMode)}
+      className={`p-2 rounded-full transition ${darkMode ? 'bg-gray-800 text-yellow-400 hover:bg-gray-700' : 'bg-gray-200 text-gray-700 hover:bg-gray-300'}`}
+    >
+      {darkMode ? <Sun size={20} /> : <Moon size={20} />}
+    </button>
+  );
+
+  // Splash Screen
+  if (currentScreen === SCREENS.SPLASH) {
+    return (
+      <div className={`w-full h-screen bg-gradient-to-b from-black to-pink-900 flex flex-col items-center justify-center ${t.text}`}> 
+        <div className="absolute top-6 right-6">
+          <ThemeToggle />
+        </div>
+        <div className="text-6xl mb-4">✦</div>
+        <h1 className="text-4xl font-bold mb-2">CLUTCH</h1>
+        <p className="text-pink-200 mb-8">Feminine Help on Standby</p>
+        <button
+          onClick={() => setCurrentScreen(SCREENS.HOME)}
+          className="bg-pink-500 hover:bg-pink-600 text-white px-8 py-3 rounded-full font-semibold transition"
+        >
+          Get Started
+        </button>
+      </div>
+    );
+  }
+
+  // Home Screen
+  if (currentScreen === SCREENS.HOME) {
+    return (
+      <div className={`w-full h-screen ${t.bg} flex flex-col`}> 
+        <div className="bg-gradient-to-r from-black to-pink-900 text-white p-6 rounded-b-2xl flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <button
+              onClick={() => setCurrentScreen(SCREENS.PROFILE)}
+              className="w-10 h-10 bg-gradient-to-br from-pink-400 to-pink-600 rounded-full flex items-center justify-center text-white font-semibold hover:opacity-90 transition"
+            >
+              M
+            </button>
+            <div>
+              <h2 className="text-2xl font-bold mb-1">Welcome, Maya</h2>
+              <p className="text-pink-200 text-sm">Georgia State Campus</p>
+            </div>
+          </div>
+          <ThemeToggle />
+        </div>
+
+        <div className="flex-1 p-6 space-y-4">
+          
+
+          <div className={`${t.card} p-4 rounded-2xl shadow`}> 
+            <p className={`${t.textTertiary} text-sm font-semibold mb-3`}>Recent Requests</p>
+            <div className="space-y-2">
+              <div className={`${t.bgSecondary} p-3 rounded-lg`}> 
+                <p className={`font-semibold text-sm ${t.text}`}>Period Products</p>
+                <p className={`text-xs ${t.textTertiary}`}>2 matches nearby</p>
+              </div>
+              <div className={`${t.bgSecondary} p-3 rounded-lg`}> 
+                <p className={`font-semibold text-sm ${t.text}`}>First Aid Kit</p>
+                <p className={`text-xs ${t.textTertiary}`}>4 matches nearby</p>
+              </div>
+            </div>
+          </div>
+
+          <button
+            onClick={() => setCurrentScreen(SCREENS.PROFILE)}
+            className={`w-full ${t.card} p-4 rounded-2xl shadow font-semibold ${t.textSecondary} flex items-center justify-center gap-2 ${t.cardHover} transition`}
+          >
+            <User size={20} /> My Profile
+          </button>
+        </div>
+
+        <div className={`${t.card} border-t ${t.divider} p-4 flex gap-3`}> 
+          <button className="flex-1 py-3 bg-black text-white rounded-full font-semibold flex items-center justify-center gap-2 hover:bg-gray-900 transition">
+            <Home size={20} /> Home
+          </button>
+          <button
+            onClick={() => setCurrentScreen(SCREENS.MAP)}
+            className={`flex-1 py-3 ${t.bgSecondary} ${t.textSecondary} rounded-full font-semibold flex items-center justify-center gap-2 hover:opacity-80 transition`}
+          >
+            <MapPin size={20} /> Map
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  // Request Screen
+  if (currentScreen === SCREENS.REQUEST) {
+    return (
+      <div className={`w-full h-screen bg-gradient-to-b ${t.bg} flex flex-col`}> 
+        <div className="bg-gradient-to-r from-black to-pink-900 text-white p-6 flex items-center gap-3">
+          <button onClick={goBack} className="hover:bg-pink-800 p-2 rounded-full transition">
+            <ArrowLeft size={24} />
+          </button>
+          <h2 className="text-2xl font-bold">What Do You Need?</h2>
+        </div>
+
+        <div className="flex-1 p-6 space-y-3">
+          {['Period Products', 'First Aid Kit', 'Pain Relief', 'Hygiene Items', 'Other'].map((item) => (
+            <button
+              key={item}
+              onClick={() => {
+                setRequestItem(item);
+                setCurrentScreen(SCREENS.MATCHES);
+              }}
+              className={`w-full ${t.card} p-4 rounded-2xl shadow hover:shadow-md transition font-semibold ${t.textSecondary} border-2 border-transparent hover:border-pink-500`}
+            >
+              {item}
+            </button>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  // Matches Screen
+  if (currentScreen === SCREENS.MATCHES && !selectedMatch) {
+    const matches = [
+      { id: 1, name: 'Emma Chen', distance: '0.3 miles', items: 'Period Products', verified: true },
+      { id: 2, name: 'Women\'s Center', distance: '0.5 miles', items: 'All Items', verified: true },
+      { id: 3, name: 'Sarah Martinez', distance: '0.7 miles', items: 'Period Products', verified: false }
+    ];
+
+    return (
+      <div className={`w-full h-screen ${t.bg} flex flex-col`}> 
+        <div className="bg-gradient-to-r from-black to-pink-900 text-white p-6 flex items-center gap-3">
+          <button onClick={goBack} className="hover:bg-pink-800 p-2 rounded-full transition">
+            <ArrowLeft size={24} />
+          </button>
+          <h2 className="text-2xl font-bold">Matches for {requestItem}</h2>
+        </div>
+
+        <div className="flex-1 p-6 space-y-3 overflow-y-auto">
+          {matches.map((match) => (
+            <button
+              key={match.id}
+              onClick={() => setSelectedMatch(match)}
+              className={`w-full ${t.card} p-4 rounded-2xl shadow hover:shadow-lg transition text-left border-l-4 border-pink-500`}
+            >
+              <div className="flex items-start justify-between mb-2">
+                <div>
+                  <p className={`font-bold ${t.text}`}>{match.name}</p>
+                  <p className={`text-xs ${t.textTertiary} flex items-center gap-1`}> 
+                    <MapPin size={14} /> {match.distance}
+                  </p>
+                </div>
+                {match.verified && <Star size={18} className="text-yellow-400 fill-yellow-400" />}
+              </div>
+              <p className={`text-sm ${t.textSecondary}`}>{match.items}</p>
+            </button>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  // Match Detail Screen
+  if (selectedMatch) {
+    return (
+      <div className={`w-full h-screen ${t.bg} flex flex-col`}> 
+        <div className="bg-gradient-to-r from-black to-pink-900 text-white p-6 flex items-center gap-3">
+          <button onClick={goBack} className="hover:bg-pink-800 p-2 rounded-full transition">
+            <ArrowLeft size={24} />
+          </button>
+          <h2 className="text-xl font-bold">{selectedMatch.name}</h2>
+        </div>
+
+        <div className="flex-1 p-6 space-y-4 overflow-y-auto">
+          <div className={`${t.card} p-6 rounded-2xl shadow space-y-4`}> 
+            <div>
+              <p className={`${t.textTertiary} text-sm font-semibold mb-1`}>Distance</p>
+              <p className={`text-2xl font-bold ${t.text} flex items-center gap-2`}> 
+                <Navigation size={20} /> {selectedMatch.distance}
+              </p>
+            </div>
+
+            <div>
+              <p className={`${t.textTertiary} text-sm font-semibold mb-1`}>Verification</p>
+              <p className="flex items-center gap-2">
+                {selectedMatch.verified ? (
+                  <><Check size={18} className="text-green-500" /> <span className="text-green-600 dark:text-green-400 font-semibold">Verified</span></>
+                ) : (
+                  <><X size={18} className="text-orange-500" /> <span className="text-orange-600 dark:text-orange-400 font-semibold">Unverified</span></>
+                )}
+              </p>
+            </div>
+
+            <div>
+              <p className={`${t.textTertiary} text-sm font-semibold mb-1`}>Available Items</p>
+              <p className={t.textSecondary}>{selectedMatch.items}</p>
+            </div>
+
+            <p className={`text-xs ${t.textTertiary}`}>All interactions are anonymous and safe. Never share personal details.</p>
+          </div>
+        </div>
+
+        <div className={`${t.card} border-t ${t.divider} p-4 space-y-2`}> 
+          <button
+            onClick={() => setSelectedChat(selectedMatch)}
+            className="w-full bg-pink-500 hover:bg-pink-600 text-white p-4 rounded-full font-semibold flex items-center justify-center gap-2 transition"
+          >
+            <MessageSquare size={20} /> Start Chat
+          </button>
+          <button
+            onClick={goBack}
+            className={`w-full ${t.bgSecondary} hover:opacity-80 ${t.textSecondary} p-4 rounded-full font-semibold transition`}
+          >
+            Back
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  // Chat Screen
+  if (selectedChat) {
+    return (
+      <div className={`w-full h-screen ${t.bgSecondary} flex flex-col`}> 
+        <div className="bg-gradient-to-r from-black to-pink-900 text-white p-6 flex items-center gap-3">
+          <button onClick={goBack} className="hover:bg-pink-800 p-2 rounded-full transition">
+            <ArrowLeft size={24} />
+          </button>
+          <div>
+            <h2 className="text-xl font-bold">{selectedChat.name}</h2>
+            <p className="text-xs text-pink-200">Tap to arrange exchange</p>
+          </div>
+        </div>
+
+        <div className="flex-1 p-4 space-y-3 overflow-y-auto">
+          <div className={`${darkMode ? 'bg-blue-900' : 'bg-blue-100'} p-3 rounded-2xl rounded-tl-none w-3/4`}> 
+            <p className={`text-sm ${darkMode ? 'text-blue-100' : 'text-gray-900'}`}>Hi, I need period products</p>
+          </div>
+          <div className={`${darkMode ? 'bg-pink-900' : 'bg-pink-100'} p-3 rounded-2xl rounded-tr-none w-3/4 ml-auto`}> 
+            <p className={`text-sm ${darkMode ? 'text-pink-100' : 'text-gray-900'}`}>I have tampons and pads available! We can meet at the Women's Center or I can drop off at your dorm.</p>
+          </div>
+          <div className={`${darkMode ? 'bg-blue-900' : 'bg-blue-100'} p-3 rounded-2xl rounded-tl-none w-3/4`}> 
+            <p className={`text-sm ${darkMode ? 'text-blue-100' : 'text-gray-900'}`}>Women's Center works! When?</p>
+          </div>
+          <div className={`${darkMode ? 'bg-pink-900' : 'bg-pink-100'} p-3 rounded-2xl rounded-tr-none w-3/4 ml-auto`}> 
+            <p className={`text-sm ${darkMode ? 'text-pink-100' : 'text-gray-900'}`}>Tomorrow at 2pm? 💙</p>
+          </div>
+        </div>
+
+        <div className={`${t.card} border-t ${t.divider} p-4 flex gap-2`}> 
+          <input
+            type="text"
+            placeholder="Type message..."
+            className={`flex-1 ${t.input} p-3 rounded-full text-sm outline-none focus:ring-2 focus:ring-pink-500`}
+          />
+          <button className="bg-pink-500 hover:bg-pink-600 text-white p-3 rounded-full transition">
+            <MessageSquare size={20} />
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  // Map Screen
+  if (currentScreen === SCREENS.MAP) {
+    return (
+      <div className={`w-full h-screen ${t.bgSecondary} flex flex-col`}> 
+        <div className="bg-gradient-to-r from-black to-pink-900 text-white p-6 flex items-center gap-3">
+          <button onClick={goBack} className="hover:bg-pink-800 p-2 rounded-full transition">
+            <ArrowLeft size={24} />
+          </button>
+          <h2 className="text-2xl font-bold">Nearby Providers</h2>
+        </div>
+
+        <div className={`flex-1 ${darkMode ? 'bg-gray-800' : 'bg-gray-300'} flex items-center justify-center ${t.textSecondary} font-semibold`}> 
+          <div className="text-center">
+            <MapPin size={48} className="mx-auto mb-2 opacity-50" />
+            <p>Google Maps Integration</p>
+            <p className="text-sm">(Shows providers, drop-off sites, verified locations)</p>
+          </div>
+        </div>
+
+        <div className={`${t.card} border-t ${t.divider} p-4 space-y-2`}> 
+          <div className={`${darkMode ? 'bg-pink-900 bg-opacity-40' : 'bg-pink-100'} p-4 rounded-2xl`}> 
+            <p className={`font-semibold ${t.text} text-sm`}>Women's Center</p>
+            <p className={`text-xs ${t.textTertiary}`}>0.5 miles • Drop-off verified</p>
+          </div>
+          <button className="w-full bg-black hover:bg-gray-900 text-white p-3 rounded-full font-semibold transition">
+            Get Directions
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  // Profile Screen
+  if (currentScreen === SCREENS.PROFILE) {
+    return (
+      <div className={`w-full h-screen bg-gradient-to-b ${t.bg} flex flex-col`}> 
+        <div className="bg-gradient-to-r from-black to-pink-900 text-white p-6 flex items-center gap-3">
+          <button onClick={goBack} className="hover:bg-pink-800 p-2 rounded-full transition">
+            <ArrowLeft size={24} />
+          </button>
+          <h2 className="text-2xl font-bold">My Profile</h2>
+        </div>
+
+        <div className="flex-1 p-6 space-y-4 overflow-y-auto">
+          <div className={`${t.card} p-6 rounded-2xl shadow text-center`}> 
+            <div className="w-16 h-16 bg-gradient-to-br from-pink-400 to-pink-600 rounded-full mx-auto mb-3 flex items-center justify-center text-white text-2xl">
+              M
+            </div>
+            <p className={`font-bold text-lg ${t.text}`}>Maya Johnson</p>
+            <p className={`text-sm ${t.textTertiary}`}>Georgia State University</p>
+            <p className="flex items-center justify-center gap-1 text-yellow-500 mt-2">
+              <Star size={16} className="fill-yellow-400" /> Verified
+            </p>
+          </div>
+
+          <div className={`${t.card} p-4 rounded-2xl shadow`}> 
+            <p className={`font-semibold ${t.text} mb-3`}>Stats</p>
+            <div className="grid grid-cols-3 gap-3 text-center">
+              <div className={`${t.bgSecondary} p-3 rounded-lg`}> 
+                <p className="text-2xl font-bold text-pink-600">5</p>
+                <p className={`text-xs ${t.textTertiary}`}>Requests</p>
+              </div>
+              <div className={`${t.bgSecondary} p-3 rounded-lg`}> 
+                <p className="text-2xl font-bold text-pink-600">8</p>
+                <p className={`text-xs ${t.textTertiary}`}>Helped</p>
+              </div>
+              <div className={`${t.bgSecondary} p-3 rounded-lg`}> 
+                <p className="text-2xl font-bold text-pink-600">12</p>
+                <p className={`text-xs ${t.textTertiary}`}>Donated</p>
+              </div>
+            </div>
+          </div>
+
+          <button className={`w-full ${t.card} p-4 rounded-2xl shadow font-semibold ${t.textSecondary} ${t.cardHover} transition`}> 
+            Privacy Settings
+          </button>
+          <button className={`w-full ${t.card} p-4 rounded-2xl shadow font-semibold ${t.textSecondary} ${t.cardHover} transition`}> 
+            Safety Guidelines
+          </button>
+          <button className={`w-full ${darkMode ? 'bg-red-900 hover:bg-red-800' : 'bg-red-100 hover:bg-red-200'} ${darkMode ? 'text-red-200' : 'text-red-700'} p-4 rounded-2xl font-semibold transition`}> 
+            Report Issue
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  return null;
+}
